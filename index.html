@@ -34,39 +34,50 @@
         <h2>Our Menu</h2>
         <p class="section-subtitle">Everything is made fresh to order</p>
 
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="hot">Hot</button>
+          <button class="filter-btn" data-filter="cold">Cold</button>
+        </div>
+
         <div class="menu-grid">
-          <article class="menu-card">
+          <article class="menu-card" data-category="hot">
             <h3>Espresso</h3>
             <p>Strong and rich, a classic shot</p>
             <span class="price">$3.00</span>
           </article>
 
-          <article class="menu-card">
+          <article class="menu-card" data-category="hot">
             <h3>Cappuccino</h3>
             <p>Espresso with steamed milk and foam</p>
             <span class="price">$4.50</span>
           </article>
 
-          <article class="menu-card">
+          <article class="menu-card" data-category="hot">
             <h3>Latte</h3>
             <p>Smooth and creamy with a light coffee taste</p>
             <span class="price">$4.75</span>
           </article>
 
-          <article class="menu-card">
+          <article class="menu-card" data-category="hot">
             <h3>Mocha</h3>
             <span class="price">$5.00</span>
           </article>
 
-          <article class="menu-card">
+          <article class="menu-card" data-category="cold">
             `
             <h3>ColdBrew</h3>
             <span class="price">$10.00</span>
           </article>
 
-          <article class="menu-card">
+          <article class="menu-card" data-category="hot">
             <h3>Hot Chocolate</h3>
             <span class="price">$15.00</span>
+          </article>
+
+          <article class="menu-card" data-category="cold">
+            <h3>Iced Latte</h3>
+            <span class="price">$10.00</span>
           </article>
         </div>
       </section>

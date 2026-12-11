@@ -84,6 +84,10 @@ a {
   align-items: center;
 }
 
+.hero h1 {
+  text-align: center;
+}
+
 section {
   padding: 40px 20px;
   scroll-margin-top: 70px;
@@ -222,4 +226,34 @@ h3,
   .nav.open {
     display: flex;
   }
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.menu-card.hidden {
+  display: none;
 }
