@@ -192,3 +192,34 @@ h3,
 .logo {
   font-family: "Times New Roman", serif;
 }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 30px;
+    background-color: var(--color-dark);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+}
