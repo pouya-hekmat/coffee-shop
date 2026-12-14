@@ -1,4 +1,5 @@
 :root {
+  --color-bg: #ffffff;
   --color-primary: #c8793a;
   --color-primary-dark: #a8612b;
   --color-dark: #3b2a20;
@@ -8,6 +9,13 @@
   --font-heading: "Playfair Display", serif;
   --font-body: "Inter", Arial, sans-serif;
 }
+
+[data-theme="dark"] {
+  --color-bg: #1c1512;
+  --color-light: #2a201b;
+  --color-text: #f1e9e2;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -16,6 +24,10 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   color: var(--color-text);
+  background-color: var(--color-bg);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 a {
@@ -194,7 +206,7 @@ h1,
 h2,
 h3,
 .logo {
-  font-family: "Times New Roman", serif;
+  font-family: var(--font-heading);
 }
 
 .menu-toggle {
@@ -256,4 +268,12 @@ h3,
 
 .menu-card.hidden {
   display: none;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
 }

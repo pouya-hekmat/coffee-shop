@@ -27,3 +27,25 @@ filterButtons.forEach((button) => {
     });
   });
 });
+
+const themeToggle = document.querySelector(".theme-toggle");
+const root = document.documentElement;
+
+if (localStorage.getItem("theme") === "dark") {
+  root.setAttribute("data-theme", "dark");
+  themeToggle.textContent = "☀️";
+}
+
+themeToggle.addEventListener("click", () => {
+  const isDark = root.getAttribute("data-theme") === "dark";
+
+  if (isDark) {
+    root.removeAttribute("data-theme");
+    localStorage.setItem("theme", "light");
+    themeToggle.textContent = "🌙";
+  } else {
+    root.setAttribute("data-theme", "dark");
+    localStorage.setItem("theme", "dark");
+    themeToggle.textContent = "☀️";
+  }
+});
