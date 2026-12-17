@@ -22,7 +22,7 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   color: var(--color-text);
   background-color: var(--color-bg);
   transition:
@@ -55,6 +55,7 @@ a {
 .nav {
   display: flex;
   gap: 20px;
+  align-items: center;
 }
 
 .nav a {
