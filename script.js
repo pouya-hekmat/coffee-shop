@@ -28,24 +28,31 @@ filterButtons.forEach((button) => {
   });
 });
 
-const themeToggle = document.querySelector(".theme-toggle");
+const themeSwitch = document.querySelector(".theme-switch");
+const switchIcon = document.querySelector(".switch-icon");
 const root = document.documentElement;
 
-if (localStorage.getItem("theme") === "dark") {
-  root.setAttribute("data-theme", "dark");
-  themeToggle.textContent = "☀️";
+function applyTheme(theme) {
+  if (theme === "dark") {
+    root.setAttribute("data-theme", "dark");
+    switchIcon.textContent = "☀️";
+  } else {
+    root.removeAttribute("data-theme");
+    switchIcon.textContent = "🌙";
+  }
 }
 
-themeToggle.addEventListener("click", () => {
-  const isDark = root.getAttribute("data-theme") === "dark";
+applyTheme(localStorage.getItem("theme") || "light");
 
-  if (isDark) {
-    root.removeAttribute("data-theme");
-    localStorage.setItem("theme", "light");
-    themeToggle.textContent = "🌙";
-  } else {
-    root.setAttribute("data-theme", "dark");
-    localStorage.setItem("theme", "dark");
-    themeToggle.textContent = "☀️";
-  }
+themeSwitch.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", next);
+  applyTheme(next);
+
+  themeSwitch.classList.add("pulled");
+  themeSwitch.addEventListener(
+    "animationend",
+    () => themeSwitch.classList.remove("pulled"),
+    { once: true },
+  );
 });

@@ -271,10 +271,59 @@ h3,
   display: none;
 }
 
-.theme-toggle {
+.logo {
+  margin-right: auto;
+}
+
+.theme-switch {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 20px;
+  padding: 0;
   background: none;
   border: none;
-  color: white;
-  font-size: 18px;
   cursor: pointer;
+}
+
+.switch-cord {
+  width: 2px;
+  height: 34px;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.switch-knob {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 46px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f5d27a, #c8a24a);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transition: filter 0.2s ease;
+}
+
+.theme-switch:hover .switch-knob {
+  filter: brightness(1.1);
+}
+
+.theme-switch.pulled .switch-cord {
+  animation: pull 0.35s ease;
+}
+
+@keyframes pull {
+  50% {
+    height: 52px;
+  }
+}
+
+@media (max-width: 700px) {
+  .theme-switch {
+    margin-left: 12px;
+  }
+
+  .nav {
+    z-index: 2;
+  }
 }
